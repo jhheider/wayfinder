@@ -88,6 +88,10 @@ impl AonClient {
 
     /// Construct a client pointed at a specific `_search` endpoint instead of
     /// the game's default (e.g. a caching proxy, a mirror, or a test server).
+    #[allow(deprecated)]
+    // rustls 0.23.48 deprecates `ring::default_provider` for lacking post-quantum
+    // support. ring is intentional here (no aws-lc-sys / openssl-sys C build);
+    // swapping providers is a build/dependency decision.
     pub fn with_endpoint(system: GameSystem, endpoint: impl Into<String>) -> Result<Self> {
         // reqwest is built with rustls-no-provider; install ring process-wide
         // (idempotent -- Err just means a provider is already set).
